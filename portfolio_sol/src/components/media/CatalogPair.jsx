@@ -3,9 +3,11 @@ import { gsap, ScrollTrigger, useGSAP } from "../../animations/gsap";
 import { imageSequenceKey, warmImageProps } from "../../lib/imageWarmPreload";
 import { useImageWarmPreload } from "./useImageWarmPreload";
 import { usePortfolioData } from "../../data/PortfolioDataContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 export function CatalogPair({ items }) {
   const pairRef = useRef(null);
+  const { tc } = useLanguage();
   const [imagePosition, setImagePosition] = useState({ key: "", index: 0 });
   const { source: dataSource } = usePortfolioData();
   const imageSizes = "(max-width: 48rem) 92vw, 480px";
@@ -101,7 +103,7 @@ export function CatalogPair({ items }) {
         <div className="catalog-pair__books">
           {items.map((catalog) => (
             <article
-              aria-label={catalog.label}
+              aria-label={tc(catalog.label)}
               className="catalog-pair__catalog"
               data-catalog
               key={catalog.id}
@@ -124,7 +126,7 @@ export function CatalogPair({ items }) {
                   </figure>
                 ))}
               </div>
-              <p className="catalog-pair__label">{catalog.label}</p>
+              <p className="catalog-pair__label">{tc(catalog.label)}</p>
             </article>
           ))}
         </div>

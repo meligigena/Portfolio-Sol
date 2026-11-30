@@ -3,6 +3,7 @@ import { gsap, ScrollTrigger, useGSAP } from "../../animations/gsap";
 import { imageSequenceKey, warmImageProps } from "../../lib/imageWarmPreload";
 import { useImageWarmPreload } from "./useImageWarmPreload";
 import { usePortfolioData } from "../../data/PortfolioDataContext";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 function pairItems(items) {
   return Array.from({ length: Math.ceil(items.length / 2) }, (_, index) =>
@@ -25,6 +26,7 @@ export function CarouselPairs({ items }) {
 
 function CarouselPair({ items }) {
   const pairRef = useRef(null);
+  const { t, tc } = useLanguage();
   const [imagePosition, setImagePosition] = useState({ key: "", index: 0 });
   const { source: dataSource } = usePortfolioData();
   const imageSizes = "(max-width: 48rem) 92vw, 512px";
@@ -109,7 +111,7 @@ function CarouselPair({ items }) {
         <div className={`carousel-pair__grid${items.length === 1 ? " is-single" : ""}`}>
           {items.map((carousel) => (
             <figure
-              aria-label={carousel.label}
+              aria-label={tc(carousel.label)}
               className="project-media project-media--scroll-carousel"
               data-carousel
               data-media-kind="carousel"
@@ -135,7 +137,7 @@ function CarouselPair({ items }) {
                   ))}
                 </div>
               </div>
-              <figcaption data-carousel-label>CARRUSEL</figcaption>
+              <figcaption data-carousel-label>{t("carouselCaption")}</figcaption>
             </figure>
           ))}
         </div>

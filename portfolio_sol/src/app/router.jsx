@@ -7,6 +7,7 @@ import {
 import { App } from "./App";
 import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const ClientPage = lazy(() =>
   import("../pages/ClientPage").then((module) => ({
@@ -21,8 +22,10 @@ const AdminPage = lazy(() =>
 );
 
 function ClientRoute() {
+  const { t } = useLanguage();
+
   return (
-    <Suspense fallback={<p className="route-loading">Cargando proyecto…</p>}>
+    <Suspense fallback={<p className="route-loading">{t("loadingProject")}</p>}>
       <ClientPage />
     </Suspense>
   );

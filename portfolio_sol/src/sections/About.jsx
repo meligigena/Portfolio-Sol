@@ -1,11 +1,12 @@
 import { useSectionReveal } from "../animations/useSectionReveal";
 import { NetworkTitle } from "../components/typography/NetworkTitle";
 import { usePortfolioData } from "../data/PortfolioDataContext";
-
-const ABOUT_PROFILE_LABEL = "PERFIL / EXPERIENCIA";
+import { useLanguage } from "../i18n/LanguageContext";
 
 function Language({ value }) {
-  const [label, ...detailParts] = value.split(" — ");
+  const { tc } = useLanguage();
+  const translatedValue = tc(value);
+  const [label, ...detailParts] = translatedValue.split(" — ");
   const detail = detailParts.join(" — ");
 
   return (
@@ -19,6 +20,7 @@ function Language({ value }) {
 export function About({ content: contentProp }) {
   const sectionRef = useSectionReveal();
   const { aboutContent, aboutStatus } = usePortfolioData();
+  const { t, tc } = useLanguage();
   const content = contentProp ?? aboutContent;
   const graphicDesign = content?.graphicDesign ?? [];
   const videoEditing = content?.videoEditing ?? [];
@@ -36,8 +38,8 @@ export function About({ content: contentProp }) {
     >
       <header className="about__header" data-reveal>
         <span className="about__divider" data-section-divider aria-hidden="true" />
-        <NetworkTitle id="about-title" text="Sobre mí" />
-        <p>{ABOUT_PROFILE_LABEL}</p>
+        <NetworkTitle id="about-title" text={t("aboutTitle")} />
+        <p>{t("aboutProfile")}</p>
       </header>
 
       <div className="about__lead">
@@ -55,18 +57,18 @@ export function About({ content: contentProp }) {
 
         <div className="about__services">
           <article data-reveal>
-            <p className="about__label">DISEÑO GRÁFICO</p>
+            <p className="about__label">{t("graphicDesign")}</p>
             <span className="about__block-divider" data-block-divider aria-hidden="true" />
             {graphicDesign.map((paragraph, index) => (
-              <p key={`${index}-${paragraph}`}>{paragraph}</p>
+              <p key={`${index}-${paragraph}`}>{tc(paragraph)}</p>
             ))}
           </article>
 
           <article data-reveal>
-            <p className="about__label">EDICIÓN DE VIDEO</p>
+            <p className="about__label">{t("videoEditing")}</p>
             <span className="about__block-divider" data-block-divider aria-hidden="true" />
             {videoEditing.map((paragraph, index) => (
-              <p key={`${index}-${paragraph}`}>{paragraph}</p>
+              <p key={`${index}-${paragraph}`}>{tc(paragraph)}</p>
             ))}
           </article>
         </div>
@@ -74,27 +76,27 @@ export function About({ content: contentProp }) {
 
       <div className="about__skills">
         <article className="about__key-skills" data-reveal>
-          <h3>Habilidades clave</h3>
+          <h3>{t("keySkills")}</h3>
           <span className="about__block-divider" data-block-divider aria-hidden="true" />
           <ul>
             {keySkills.map((skill, index) => (
-              <li key={`${index}-${skill}`}>{skill}</li>
+              <li key={`${index}-${skill}`}>{tc(skill)}</li>
             ))}
           </ul>
         </article>
 
         <article className="about__technical" data-reveal>
-          <h3>Habilidades técnicas</h3>
+          <h3>{t("technicalSkills")}</h3>
           <span className="about__block-divider" data-block-divider aria-hidden="true" />
           <ul>
             {technicalSkills.map((skill, index) => (
-              <li key={`${index}-${skill}`}>{skill}</li>
+              <li key={`${index}-${skill}`}>{tc(skill)}</li>
             ))}
           </ul>
         </article>
 
         <article className="about__language" data-reveal>
-          <h3>Idiomas</h3>
+          <h3>{t("languages")}</h3>
           <span className="about__block-divider" data-block-divider aria-hidden="true" />
           <div className="about__language-list">
             {languages.map((language, index) => (

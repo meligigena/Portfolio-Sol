@@ -1,7 +1,9 @@
 import { portfolioMediaUrl } from "../../lib/portfolioMedia";
 import { responsiveImageProps } from "../../lib/responsiveImage";
+import { useLanguage } from "../../i18n/LanguageContext";
 
 export function ProjectMedia({ project, index, priority = false }) {
+  const { t } = useLanguage();
   const ratio = `${project.width} / ${project.height}`;
   const mediaKind = project.type === "story" ? "story" : project.type === "post" ? "post" : project.type;
   const usesTypeOnlyLabel =
@@ -81,7 +83,7 @@ export function ProjectMedia({ project, index, priority = false }) {
           aria-label={project.alt}
         >
           <span className="project-media__cross" aria-hidden="true" />
-          <strong>ASSET PENDIENTE</strong>
+          <strong>{t("pendingAsset")}</strong>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <span>{project.type.toUpperCase()}</span>
         </div>

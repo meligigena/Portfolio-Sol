@@ -8,6 +8,7 @@ import { StorySequence } from "../components/media/StorySequence";
 import { VideoStack } from "../components/media/VideoStack";
 import { DisplayHeading } from "../components/typography/DisplayHeading";
 import { getStandardSectionDefinitionByType } from "./sectionRegistry";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const PUBLIC_RENDERERS = {
   storySequence: (block, priority) => {
@@ -67,6 +68,8 @@ export function SequenceSection({
   renderer,
   titleId,
 }) {
+  const { tc } = useLanguage();
+
   return (
     <section
       className={`case-study__sequence ${className}`}
@@ -80,7 +83,7 @@ export function SequenceSection({
           as="h2"
           className="case-study__sequence-title"
           id={titleId}
-          text={block.title}
+          text={tc(block.title)}
         />
       </header>
       {children}

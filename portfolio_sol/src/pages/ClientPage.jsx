@@ -12,6 +12,8 @@ import {
 } from "../data/projectContent";
 import { NotFoundPage } from "./NotFoundPage";
 import { getAdjacentClients } from "../data/clientOrder";
+import { useLanguage } from "../i18n/LanguageContext";
+import { LanguageToggle } from "../i18n/LanguageToggle";
 import { combinePhoneSections } from "./phoneSectionLayout";
 import {
   PublicContentBlock,
@@ -41,15 +43,17 @@ function ClientCaseStudy({ client, clients }) {
     (edition) => edition.id === activeEditionId,
   );
   const { previousClient, nextClient } = getAdjacentClients(clients, client.slug);
+  const { t, tc } = useLanguage();
 
   return (
     <>
       <main ref={pageRef} id="main-content" className="case-study">
-      <nav className="case-study__nav" aria-label="Navegación del proyecto">
+      <nav className="case-study__nav" aria-label={t("projectNavigation")}>
         <Link className="case-study__back-link" to="/#portfolio">
-          ← Volver al portfolio
+          ← {t("backToPortfolio")}
         </Link>
-        <Link to="/#contacto">Contacto</Link>
+        <Link to="/#contacto">{t("navContact")}</Link>
+        <LanguageToggle className="case-study__language" />
       </nav>
 
       <header className="case-study__intro">
@@ -60,7 +64,7 @@ function ClientCaseStudy({ client, clients }) {
         />
         {(client.disciplines?.length > 0 || client.year) && (
           <div className="case-study__intro-meta">
-            {client.disciplines?.length > 0 && <p>{client.disciplines.join(" / ")}</p>}
+            {client.disciplines?.length > 0 && <p>{client.disciplines.map(tc).join(" / ")}</p>}
             {client.year && <p>{client.year}</p>}
           </div>
         )}
@@ -84,7 +88,7 @@ function ClientCaseStudy({ client, clients }) {
           aria-labelledby={activeEdition ? `${client.slug}-${activeEdition.id}-tab` : undefined}
         >
           {!hasProjectContent ? (
-            <p className="case-study__coming-soon">Próximamente</p>
+            <p className="case-study__coming-soon">{t("comingSoon")}</p>
           ) : activeEdition ? (
             <EditionContent edition={activeEdition} />
           ) : client.content ? (
@@ -95,13 +99,13 @@ function ClientCaseStudy({ client, clients }) {
         </div>
       </div>
 
-      <nav className="case-study__pagination" aria-label="Otros proyectos">
+      <nav className="case-study__pagination" aria-label={t("otherProjects")}>
         <Link to={`/portfolio/${previousClient.slug}`}>
-          <span className="case-study__pagination-label">Cliente anterior</span>
+          <span className="case-study__pagination-label">{t("previousClient")}</span>
           <span className="case-study__pagination-name">{previousClient.name}</span>
         </Link>
         <Link to={`/portfolio/${nextClient.slug}`}>
-          <span className="case-study__pagination-label">Cliente siguiente</span>
+          <span className="case-study__pagination-label">{t("nextClient")}</span>
           <span className="case-study__pagination-name">{nextClient.name}</span>
         </Link>
       </nav>
@@ -151,9 +155,11 @@ function LegacyContent({ projects }) {
 }
 
 function EditionSelector({ activeEditionId, clientName, clientSlug, editions, onSelect }) {
+  const { t, tc } = useLanguage();
+
   return (
     <div className="case-study__editions">
-      <div className="case-study__edition-tabs" role="tablist" aria-label={`Ediciones de ${clientName}`}>
+      <div className="case-study__edition-tabs" role="tablist" aria-label={t("editionsOf", clientName)}>
         {editions.map((edition) => {
           const isActive = edition.id === activeEditionId;
 
@@ -168,7 +174,7 @@ function EditionSelector({ activeEditionId, clientName, clientSlug, editions, on
               role="tab"
               type="button"
             >
-              {edition.label}
+              {tc(edition.label)}
             </button>
           );
         })}
@@ -178,8 +184,10 @@ function EditionSelector({ activeEditionId, clientName, clientSlug, editions, on
 }
 
 function EditionContent({ edition }) {
+  const { t } = useLanguage();
+
   if (!hasRenderableEditionContent(edition)) {
-    return <p className="case-study__coming-soon">Próximamente</p>;
+    return <p className="case-study__coming-soon">{t("comingSoon")}</p>;
   }
 
   return <ContentBlocks blocks={edition.content} />;

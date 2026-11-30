@@ -1,7 +1,11 @@
+import { useLanguage } from "../../i18n/LanguageContext";
+
 export function SoundToggleButton({ enabled, onClick }) {
+  const { t } = useLanguage();
+
   return (
     <button
-      aria-label={enabled ? "Desactivar sonido" : "Activar sonido"}
+      aria-label={enabled ? t("soundOff") : t("soundOn")}
       aria-pressed={enabled}
       className="video-sound-toggle"
       onClick={onClick}

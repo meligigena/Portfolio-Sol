@@ -88,9 +88,16 @@ a {
   overflow-wrap: anywhere;
 }
 
-.site-credit a {
-  color: inherit;
+.site-credit__prefix {
+  display: block;
   opacity: 0.8;
+}
+
+.site-credit a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: inherit;
+  opacity: 0.9;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

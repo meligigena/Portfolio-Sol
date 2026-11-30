@@ -3,9 +3,11 @@ import { usePortfolioRail } from "../animations/usePortfolioRail";
 import { NetworkTitle } from "../components/typography/NetworkTitle";
 import { usePortfolioData } from "../data/PortfolioDataContext";
 import { portfolioMediaUrl } from "../lib/portfolioMedia";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function PortfolioRail() {
   const { clients } = usePortfolioData();
+  const { t, tc } = useLanguage();
   const {
     sectionRef,
     viewportRef,
@@ -24,10 +26,10 @@ export function PortfolioRail() {
       <div ref={viewportRef} className="portfolio-rail__viewport">
         <header className="portfolio-rail__header">
           <span className="portfolio-rail__divider" data-section-divider aria-hidden="true" />
-          <p className="portfolio-rail__kicker">SELECCIÓN DE TRABAJOS</p>
-          <NetworkTitle id="portfolio-title" text="MIS TRABAJOS" />
+          <p className="portfolio-rail__kicker">{t("portfolioKicker")}</p>
+          <NetworkTitle id="portfolio-title" text={t("portfolioTitle")} />
           <p className="portfolio-rail__instruction">
-            SCROLL PARA EXPLORAR <span aria-hidden="true">→</span>
+            {t("portfolioInstruction")} <span aria-hidden="true">→</span>
           </p>
         </header>
 
@@ -63,7 +65,7 @@ export function PortfolioRail() {
                     <h3>{client.name}</h3>
                     {client.year && <p>{client.year}</p>}
                     {client.disciplines?.length > 0 && (
-                      <p>{client.disciplines.join(" / ")}</p>
+                      <p>{client.disciplines.map(tc).join(" / ")}</p>
                     )}
                   </div>
                 </Link>

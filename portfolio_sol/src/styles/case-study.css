@@ -20,6 +20,7 @@
 .case-study__nav {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   border-top: 1px solid currentColor;
   padding-top: 0.65rem;
 }
@@ -37,6 +38,17 @@
   padding: 0.55rem 0.75rem;
   background: var(--color-paper);
   color: var(--color-ink);
+}
+
+.case-study__language {
+  position: fixed;
+  z-index: 40;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(var(--page-gutter), env(safe-area-inset-right));
+  padding: 0.55rem 0.75rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: clamp(0.66rem, 0.75vw, 0.8rem);
 }
 
 .case-study__intro {

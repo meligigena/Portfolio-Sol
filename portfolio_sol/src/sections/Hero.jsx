@@ -1,10 +1,12 @@
 import { useHeroMotion } from "../animations/useHeroMotion";
 import { NetworkTitle } from "../components/typography/NetworkTitle";
 import { useNetworkFontReady } from "../components/typography/useNetworkFontReady";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const title = "PORTFOLIO";
 
 export function Hero() {
+  const { t } = useLanguage();
   const networkFontReady = useNetworkFontReady();
   const heroRef = useHeroMotion(networkFontReady);
 
@@ -33,7 +35,7 @@ export function Hero() {
       </div>
 
       <div className="hero__footer">
-        <a href="#portfolio">Ver proyectos <span aria-hidden="true">↓</span></a>
+        <a href="#portfolio">{t("viewProjects")} <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   );

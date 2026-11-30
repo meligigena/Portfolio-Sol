@@ -168,18 +168,15 @@ describe("portfolio routes", () => {
       renderRoute(`/portfolio/${slug}`);
       const footer = await screen.findByRole("contentinfo");
       const credit = footer.querySelector(".site-credit");
-      const link = screen.getByRole("link", { name: "LinkedIn" });
+      const link = screen.getByRole("link", { name: "Melina Gigena" });
 
       expect(document.querySelectorAll(".portfolio-footer")).toHaveLength(1);
       expect(document.querySelector("#main-content").nextElementSibling).toBe(footer);
       expect(footer.querySelector(".portfolio-footer__identity")).toHaveTextContent(
         "SOL FANARAPORTFOLIO / 2026",
       );
-      expect(credit).toHaveTextContent("Desarrollado por Melina Gigena · LinkedIn");
-      expect(link).toHaveAttribute(
-        "href",
-        "https://www.linkedin.com/in/melina-gigena-560828338",
-      );
+      expect(credit).toHaveTextContent("Diseño y desarrollo web por Melina Gigena ↗");
+      expect(link).toHaveAttribute("href", "https://melinagigena.com/");
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
     },
